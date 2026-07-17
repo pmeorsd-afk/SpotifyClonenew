@@ -27,7 +27,7 @@ class PlayerViewModel @Inject constructor(
     private val repository: MusicRepository
 ) : ViewModel() {
 
-    private val _currentSong = MutableStateFlow<Song?>(null)
+    private val _currentSong = MutableStateFlow<Song?>(MockDataSource.songs.firstOrNull { it.id == "s6" })
     val currentSong: StateFlow<Song?> = _currentSong.asStateFlow()
 
     private val _isPlaying = MutableStateFlow(false)
@@ -37,7 +37,7 @@ class PlayerViewModel @Inject constructor(
     private val _progress = MutableStateFlow(0f)
     val progress: StateFlow<Float> = _progress.asStateFlow()
 
-    private val _shuffleEnabled = MutableStateFlow(false)
+    private val _shuffleEnabled = MutableStateFlow(true)
     val shuffleEnabled: StateFlow<Boolean> = _shuffleEnabled.asStateFlow()
 
     private val _repeatMode = MutableStateFlow(RepeatMode.OFF)
@@ -51,7 +51,7 @@ class PlayerViewModel @Inject constructor(
     private val _sourceQueue = MutableStateFlow<List<Song>>(emptyList())
     val sourceQueue: StateFlow<List<Song>> = _sourceQueue.asStateFlow()
 
-    private val _sourceName = MutableStateFlow("")
+    private val _sourceName = MutableStateFlow("Today's Top Hits")
     val sourceName: StateFlow<String> = _sourceName.asStateFlow()
 
     private val _sourceType = MutableStateFlow("PLAYLIST")
@@ -71,8 +71,8 @@ class PlayerViewModel @Inject constructor(
     val likedIds: StateFlow<Set<String>> =
         repository.likedSongIds.stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
-    private var baseList: List<Song> = emptyList()
-    private var baseIndex: Int = 0
+    private var baseList: List<Song> = MockDataSource.songs
+    private var baseIndex: Int = MockDataSource.songs.indexOfFirst { it.id == "s6" }.coerceAtLeast(0)
 
     init {
         // Simulated playback ticker (no real audio).

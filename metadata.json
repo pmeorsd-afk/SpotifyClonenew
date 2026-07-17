@@ -1,0 +1,6 @@
+{
+  "name": "Spotify Clone",
+  "description": "A feature-rich, beautiful Spotify Clone app featuring Jetpack Compose, Room database, local music playback and collection management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

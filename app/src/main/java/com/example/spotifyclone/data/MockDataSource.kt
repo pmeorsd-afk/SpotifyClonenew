@@ -62,6 +62,11 @@ object MockDataSource {
             "Placeholder bio: a soulful vocalist known for smooth, guitar-led R&B. " +
                 "This text is demo copy for the clone app.",
             21
+        ),
+        Artist(
+            "ar7", "ישי ריבו", 477_600,
+            "ישי ריבו נולד וגדל בצרפת, ועלה לישראל בגיל 8. בתחילה התגורר בכפר אדומים, לאחר מכן המשפחה עברה תהליך של התקרבות ומשפחתו התחרדה ועברה לתל ציון. הוא התחנך במוסדות חרדיים ולמד...",
+            12
         )
     )
 
@@ -71,7 +76,8 @@ object MockDataSource {
         Album("al2", "Future Nostalgia", "ar2", "Dua Lipa", 2020, "Dance Pop", 5),
         Album("al3", "Justice", "ar3", "Justin Bieber", 2021, "Pop", 11),
         Album("al4", "SOUR", "ar4", "Olivia Rodrigo", 2021, "Pop Rock", 10),
-        Album("al5", "F*CK LOVE 3", "ar5", "The Kid LAROI", 2021, "Hip-Hop", 16)
+        Album("al5", "F*CK LOVE 3", "ar5", "The Kid LAROI", 2021, "Hip-Hop", 16),
+        Album("al6", "שטח אפור", "ar7", "ישי ריבו", 2018, "Israeli Pop", 12)
     )
 
     // ---------------- The 5 songs ----------------
@@ -80,16 +86,17 @@ object MockDataSource {
         Song("s2", "Levitating", "Dua Lipa", "ar2", "al2", "Future Nostalgia", 203, false, 2_101_337_420, 5),
         Song("s3", "Peaches", "Justin Bieber ft. Daniel Caesar", "ar3", "al3", "Justice", 198, true, 1_744_902_318, 11),
         Song("s4", "Good 4 U", "Olivia Rodrigo", "ar4", "al4", "SOUR", 178, true, 2_356_114_907, 10),
-        Song("s5", "Stay", "The Kid LAROI & Justin Bieber", "ar5", "al5", "F*CK LOVE 3", 141, true, 3_048_557_112, 16)
+        Song("s5", "Stay", "The Kid LAROI & Justin Bieber", "ar5", "al5", "F*CK LOVE 3", 141, true, 3_048_557_112, 16),
+        Song("s6", "לשוב הביתה", "ישי ריבו", "ar7", "al6", "שטח אפור", 197, false, 84_120_884, 12)
     )
 
     // ---------------- Editorial playlists ----------------
     val playlists = listOf(
-        Playlist("pl1", "Today's Top Hits", "The hottest tracks right now.", listOf("s1", "s2", "s3", "s4", "s5"), "Spotify", false, 15),
+        Playlist("pl1", "Today's Top Hits", "The hottest tracks right now.", listOf("s6", "s1", "s2", "s3", "s4", "s5"), "Spotify", false, 15),
         Playlist("pl2", "Chill Mix", "Ease into the evening.", listOf("s3", "s2", "s5"), "Spotify", false, 9),
         Playlist("pl3", "Pop Rising", "Who's next in pop.", listOf("s4", "s5", "s1"), "Spotify", false, 14),
         Playlist("pl4", "Workout Energy", "Keep the pace up.", listOf("s1", "s4", "s2"), "Spotify", false, 3),
-        Playlist("pl5", "Daily Mix 1", "The Weeknd, Dua Lipa and more.", listOf("s1", "s2", "s4", "s5", "s3"), "Spotify", false, 19),
+        Playlist("pl5", "Daily Mix 1", "The Weeknd, Dua Lipa and more.", listOf("s6", "s1", "s2", "s4", "s5", "s3"), "Spotify", false, 19),
         Playlist("pl6", "Discover Weekly", "Your weekly mixtape of fresh music.", listOf("s5", "s3", "s1"), "Spotify", false, 1)
     )
 
